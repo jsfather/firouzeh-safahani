@@ -21,24 +21,34 @@ export default function Home() {
 
   const services = [
     {
-      name: "مانیکور و پدیکور",
+      name: "مانیکور تخصصی",
       icon: "💅",
-      description: "مراقبت حرفه‌ای از ناخن و لاک",
+      description: "مراقبت حرفه‌ای و تخصصی از ناخن‌ها",
     },
     {
-      name: "ناخن ژل",
-      icon: "✨",
-      description: "مانیکور ژل با دوام طولانی",
+      name: "پدیکور حرفه‌ای",
+      icon: "🦶",
+      description: "مراقبت‌های درمانی کف پا",
     },
     {
-      name: "طراحی ناخن",
-      icon: "🎨",
-      description: "طراحی‌های سفارشی و خلاقانه",
-    },
-    {
-      name: "کاشت ناخن",
+      name: "کاشت و ترمیم",
       icon: "💎",
-      description: "اکستنشن اکریلیک و ژل",
+      description: "کاشت و ترمیم با مواد درجه یک",
+    },
+    {
+      name: "طراحی‌های ظریف و مدرن",
+      icon: "🎨",
+      description: "طراحی‌های خلاقانه و منحصر به فرد",
+    },
+    {
+      name: "دیزاین VIP و مناسبتی",
+      icon: "✨",
+      description: "طراحی‌های ویژه برای مناسبت‌های خاص",
+    },
+    {
+      name: "مراقبت‌های درمانی",
+      icon: "💆",
+      description: "درمان و مراقبت تخصصی کف پا",
     },
   ];
 
@@ -156,21 +166,25 @@ export default function Home() {
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 2, repeat: Infinity }}
               >
-                <Sparkles size={20} />
-                هنرمند حرفه‌ای ناخن
+                <Heart size={20} />
+                خوش اومدی دوست من
               </motion.div>
 
-              <h2 className="text-5xl sm:text-7xl font-playfair font-bold mb-6 bg-linear-to-r from-rose-600 via-pink-600 to-purple-600 bg-clip-text text-transparent">
-                با ناخن های زیبا
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-playfair font-bold mb-6 bg-linear-to-r from-rose-600 via-pink-600 to-purple-600 bg-clip-text text-transparent leading-tight">
+                به دنیای زیبایی و مراقبت
                 <br />
-                <span className="text-4xl sm:text-6xl">
-                  سبک خود را ارتقا دهید
+                <span className="text-3xl sm:text-4xl lg:text-5xl">
+                  حرفه‌ای ناخن خوش آمدید
                 </span>
               </h2>
 
-              <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-12 font-inter">
-                ناخن‌های خود را به آثار هنری تبدیل کنید. تخصص در طراحی‌های
-                سفارشی، مانیکور ژل و کاشت ناخن با دقت و توجه استثنایی به جزئیات.
+              <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto mb-8 font-inter leading-relaxed">
+                اینجا جایی‌ست که هنر، دقت و استانداردهای جهانی کنار هم قرار
+                می‌گیرند تا شما تجربه‌ای متفاوت از خدمات ناخن داشته باشید.
+              </p>
+              <p className="text-lg text-gray-500 max-w-2xl mx-auto mb-12 font-inter">
+                با سال‌ها تجربه و به‌روزترین تکنیک‌ها، ما مجموعه‌ای کامل از
+                خدمات زیبایی و آموزشی را ارائه می‌دهیم.
               </p>
 
               <div className="flex flex-wrap gap-4 justify-center">
@@ -405,50 +419,48 @@ export default function Home() {
               <GraduationCap size={64} className="text-amber-600" />
             </motion.div>
             <h2 className="text-5xl font-playfair font-bold mb-4 bg-linear-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">
-              آموزش تخصصی طراحی ناخن
+              آموزش‌های تخصصی
             </h2>
-            <p className="text-xl text-gray-600 font-inter max-w-2xl mx-auto">
-              با افتخار به اشتراک‌گذاری تجربه و دانش در آموزش هنر طراحی ناخن به
-              علاقه‌مندان
+            <p className="text-xl text-gray-600 font-inter max-w-3xl mx-auto">
+              آموزش حرفه‌ای همراه با پشتیبانی، رفع اشکال و ارائه‌ی تمام نکات
+              کاربردی مخصوص بازار کار
             </p>
           </motion.div>
 
           {/* Features Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             <motion.div
-              className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow"
+              className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow border-t-4 border-amber-500"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              <div className="text-4xl mb-4">👩‍🏫</div>
+              <div className="text-4xl mb-4">💅</div>
               <h3 className="text-xl font-bold text-gray-800 mb-2">
-                آموزش حرفه‌ای
+                آموزش مانیکور و پدیکور
               </h3>
-              <p className="text-gray-600">
-                آموزش گام به گام تکنیک‌های پیشرفته طراحی ناخن
-              </p>
+              <p className="text-gray-600">آموزش مانیکور و پدیکور حرفه‌ای</p>
             </motion.div>
 
             <motion.div
-              className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow"
+              className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow border-t-4 border-orange-500"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
             >
-              <div className="text-4xl mb-4">🎓</div>
+              <div className="text-4xl mb-4">💎</div>
               <h3 className="text-xl font-bold text-gray-800 mb-2">
-                گواهینامه معتبر
+                آموزش کاشت
               </h3>
               <p className="text-gray-600">
-                اعطای مدرک فنی حرفه‌ای به فارغ‌التحصیلان
+                ژل‌پولیش، لمینیت و استحکام‌سازی و نحوه‌ی ترمیم آن‌ها
               </p>
             </motion.div>
 
             <motion.div
-              className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow"
+              className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow border-t-4 border-rose-500"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -456,10 +468,24 @@ export default function Home() {
             >
               <div className="text-4xl mb-4">✨</div>
               <h3 className="text-xl font-bold text-gray-800 mb-2">
-                تجربه عملی
+                اصلاح فرم ناخن
+              </h3>
+              <p className="text-gray-600">اصلاح فرم و رفع ایراد ناخن</p>
+            </motion.div>
+
+            <motion.div
+              className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow border-t-4 border-purple-500"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4 }}
+            >
+              <div className="text-4xl mb-4">🌟</div>
+              <h3 className="text-xl font-bold text-gray-800 mb-2">
+                پشتیبانی و رفع اشکال
               </h3>
               <p className="text-gray-600">
-                تمرین و کار روی مدل‌های واقعی در کلاس
+                همراه با ارائه‌ی تمام نکات کاربردی مخصوص بازار کار
               </p>
             </motion.div>
           </div>
@@ -580,7 +606,7 @@ export default function Home() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((service, index) => (
               <motion.div
                 key={index}
@@ -639,17 +665,24 @@ export default function Home() {
               <div className="space-y-6">
                 <p className="text-lg text-gray-700 font-inter leading-relaxed">
                   سلام، من{" "}
-                  <span className="font-bold text-rose-600">
-                    فیروزه صفاهانی
-                  </span>
-                  ، یک هنرمند ناخن با اشتیاق و سال‌ها تجربه در خلق طراحی‌های
-                  زیبا و منحصر به فرد ناخن هستم. هر مشتری شایسته احساس اعتماد به
-                  نفس و زیبایی است و من به ارائه نتایج استثنایی با دقت و توجه به
-                  جزئیات افتخار می‌کنم.
+                  <span className="font-bold text-rose-600">فیروزه</span>
+                  ‌ام. سال‌هاست توی دنیای ناخن کار می‌کنم و چیزی که همیشه برام
+                  مهم بوده، اینه که هر کسی که پیشم میاد، هم نتیجه‌ی خوب بگیره هم
+                  حال خوب.
                 </p>
                 <p className="text-lg text-gray-700 font-inter leading-relaxed">
-                  از ظرافت کلاسیک تا بیانیه‌های هنری جسورانه، من با هر مشتری به
-                  صورت نزدیک همکاری می‌کنم تا دیدگاه‌شان را به واقعیت تبدیل کنم.
+                  راستش برای من کار فقط مانیکور و پدیکور و کاشت نیست… من دوست
+                  دارم وقتی می‌شینی روی صندلی من، حس کنی یه جای امن و راحتی؛
+                  جایی که می‌تونی حرف بزنی، بخندی، آروم بشی و یه انرژی قشنگ با
+                  خودت ببری.
+                </p>
+                <p className="text-lg text-gray-700 font-inter leading-relaxed">
+                  من باور دارم هر آدمی که وارد فضای من میشه، خاصه و باید
+                  همون‌طور هم باهاش برخورد بشه.
+                </p>
+                <p className="text-lg text-gray-700 font-inter leading-relaxed bg-rose-50 p-4 rounded-xl border-r-4 border-rose-400">
+                  اگه اینجایی، بدون برای من فقط یک مشتری نیستی… یه آدم مهمی که
+                  با دلِ خوش برات کار می‌کنم تا هم ناخنت قشنگ بشه، هم دلت. 💖
                 </p>
 
                 {/* Credentials */}
@@ -700,9 +733,11 @@ export default function Home() {
             <h2 className="text-5xl font-playfair font-bold mb-6 text-white">
               بیایید در ارتباط باشیم
             </h2>
+            <p className="text-xl text-rose-100 mb-6 font-inter">
+              ما باور داریم که زیبایی فقط یک نتیجه نیست؛ یک تجربه است.
+            </p>
             <p className="text-xl text-rose-100 mb-12 font-inter">
-              آماده تبدیل ناخن‌های خود هستید؟ من را در اینستاگرام دنبال کنید تا
-              آخرین کارهای من را ببینید و همین امروز نوبت خود را رزرو کنید!
+              از شما دعوت می‌کنیم وارد این تجربه حرفه‌ای شوید ✨
             </p>
 
             <motion.a
@@ -842,7 +877,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto text-center">
           <p className="font-playfair text-2xl mb-2">فیروزه صفاهانی</p>
           <p className="text-gray-400 font-inter mb-3">
-            هنرمند حرفه‌ای ناخن © ۱۴۰۴
+            خدمات زیبایی و آموزش ناخن © ۱۴۰۴
           </p>
           <a
             href="https://instagram.com/Firouzeh_pedicure_nail"
