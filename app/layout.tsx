@@ -1,13 +1,6 @@
 import type { Metadata } from "next";
-import { Vazirmatn } from "next/font/google";
 import "./globals.css";
-
-const vazirmatn = Vazirmatn({
-  subsets: ["arabic", "latin"],
-  variable: "--font-vazirmatn",
-  display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-});
+import { ThemeProvider } from "./components/ThemeProvider";
 
 export const metadata: Metadata = {
   title: "فیروزه صفاهانی - هنرمند حرفه‌ای ناخن",
@@ -31,9 +24,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="rtl">
-      <body className={`${vazirmatn.className} antialiased font-vazirmatn`}>
-        {children}
+    <html lang="fa" dir="rtl" suppressHydrationWarning>
+      <body className="antialiased font-vazirmatn">
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

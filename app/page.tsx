@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
+import { ThemeToggle } from "./components/ThemeToggle";
 
 export default function Home() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -124,14 +125,14 @@ export default function Home() {
 
   return (
     <div
-      className="min-h-screen bg-linear-to-br from-rose-50 via-white to-pink-50"
+      className="min-h-screen bg-linear-to-br from-rose-50 via-white to-pink-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 transition-colors duration-300"
       dir="rtl"
     >
       {/* Navigation */}
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        className="fixed top-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-rose-100"
+        className="fixed top-0 w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md z-50 border-b border-rose-100 dark:border-gray-800 transition-colors duration-300"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <motion.h1
@@ -140,15 +141,18 @@ export default function Home() {
           >
             فیروزه صفاهانی
           </motion.h1>
-          <motion.a
-            href="#contact"
-            className="flex items-center gap-2 bg-linear-to-r from-rose-500 to-pink-600 text-white px-6 py-2 rounded-full font-inter font-medium"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Instagram size={20} />
-            رزرو نوبت
-          </motion.a>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <motion.a
+              href="#contact"
+              className="flex items-center gap-2 bg-linear-to-r from-rose-500 to-pink-600 text-white px-6 py-2 rounded-full font-inter font-medium"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Instagram size={20} />
+              رزرو نوبت
+            </motion.a>
+          </div>
         </div>
       </motion.nav>
 
@@ -162,7 +166,7 @@ export default function Home() {
               transition={{ duration: 0.8 }}
             >
               <motion.div
-                className="inline-flex items-center gap-2 bg-rose-100 text-rose-700 px-4 py-2 rounded-full mb-6 font-inter"
+                className="inline-flex items-center gap-2 bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 px-4 py-2 rounded-full mb-6 font-inter"
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 2, repeat: Infinity }}
               >
@@ -178,11 +182,11 @@ export default function Home() {
                 </span>
               </h2>
 
-              <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto mb-8 font-inter leading-relaxed">
+              <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-8 font-inter leading-relaxed">
                 اینجا جایی‌ست که هنر، دقت و استانداردهای جهانی کنار هم قرار
                 می‌گیرند تا شما تجربه‌ای متفاوت از خدمات ناخن داشته باشید.
               </p>
-              <p className="text-lg text-gray-500 max-w-2xl mx-auto mb-12 font-inter">
+              <p className="text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto mb-12 font-inter">
                 با سال‌ها تجربه و به‌روزترین تکنیک‌ها، ما مجموعه‌ای کامل از
                 خدمات زیبایی و آموزشی را ارائه می‌دهیم.
               </p>
@@ -201,7 +205,7 @@ export default function Home() {
                 </motion.a>
                 <motion.a
                   href="#services"
-                  className="bg-white border-2 border-rose-300 text-rose-600 px-8 py-4 rounded-full font-inter font-semibold text-lg"
+                  className="bg-white dark:bg-gray-800 border-2 border-rose-300 dark:border-rose-700 text-rose-600 dark:text-rose-400 px-8 py-4 rounded-full font-inter font-semibold text-lg"
                   whileHover={{ scale: 1.05, borderColor: "#e11d48" }}
                   whileTap={{ scale: 0.95 }}
                 >
@@ -253,7 +257,7 @@ export default function Home() {
             <h2 className="text-5xl font-playfair font-bold mb-4 bg-linear-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">
               نمونه کارهای من
             </h2>
-            <p className="text-xl text-gray-600 font-inter">
+            <p className="text-xl text-gray-600 dark:text-gray-300 font-inter">
               مجموعه‌ای از طراحی‌های زیبا و خلاقانه ناخن
             </p>
           </motion.div>
@@ -270,7 +274,7 @@ export default function Home() {
                 className="relative group cursor-pointer"
                 onClick={() => setSelectedImage(item.image)}
               >
-                <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-200 shadow-lg hover:shadow-2xl transition-all duration-300">
+                <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-800 shadow-lg hover:shadow-2xl transition-all duration-300">
                   <Image
                     src={item.image}
                     alt={item.alt}
@@ -298,14 +302,14 @@ export default function Home() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            <p className="text-gray-600 font-inter mb-4">
+            <p className="text-gray-600 dark:text-gray-300 font-inter mb-4">
               🌟 نمونه کارهای بیشتر را در اینستاگرام ببینید
             </p>
             <motion.a
               href="https://instagram.com/Firouzeh_pedicure_nail"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-rose-600 hover:text-rose-700 font-semibold"
+              className="inline-flex items-center gap-2 text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 font-semibold"
               whileHover={{ scale: 1.05 }}
             >
               <Instagram size={20} />
@@ -318,7 +322,7 @@ export default function Home() {
       {/* Pedicure Section */}
       <section
         id="pedicure"
-        className="py-20 bg-linear-to-br from-purple-50 via-white to-rose-50"
+        className="py-20 bg-linear-to-br from-purple-50 via-white to-rose-50 dark:from-gray-900 dark:via-purple-950/30 dark:to-gray-900"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -337,7 +341,7 @@ export default function Home() {
             <h2 className="text-5xl font-playfair font-bold mb-4 bg-linear-to-r from-purple-600 to-rose-600 bg-clip-text text-transparent">
               خدمات پدیکور حرفه‌ای
             </h2>
-            <p className="text-xl text-gray-600 font-inter">
+            <p className="text-xl text-gray-600 dark:text-gray-300 font-inter">
               مراقبت تخصصی و زیبایی پاها با بهترین کیفیت
             </p>
           </motion.div>
@@ -354,7 +358,7 @@ export default function Home() {
                 className="relative group cursor-pointer"
                 onClick={() => setSelectedImage(item.image)}
               >
-                <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-200 shadow-lg hover:shadow-2xl transition-all duration-300">
+                <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-800 shadow-lg hover:shadow-2xl transition-all duration-300">
                   <Image
                     src={item.image}
                     alt={item.alt}
@@ -382,14 +386,14 @@ export default function Home() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            <p className="text-gray-600 font-inter mb-4">
+            <p className="text-gray-600 dark:text-gray-300 font-inter mb-4">
               💜 نمونه کارهای بیشتر پدیکور در اینستاگرام
             </p>
             <motion.a
               href="https://instagram.com/Firouzeh_pedicure_nail"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-purple-600 hover:text-purple-700 font-semibold"
+              className="inline-flex items-center gap-2 text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 font-semibold"
               whileHover={{ scale: 1.05 }}
             >
               <Instagram size={20} />
@@ -402,7 +406,7 @@ export default function Home() {
       {/* Education Section */}
       <section
         id="education"
-        className="py-20 bg-linear-to-br from-amber-50 via-white to-orange-50"
+        className="py-20 bg-linear-to-br from-amber-50 via-white to-orange-50 dark:from-gray-900 dark:via-amber-950/20 dark:to-gray-900"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -421,7 +425,7 @@ export default function Home() {
             <h2 className="text-5xl font-playfair font-bold mb-4 bg-linear-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">
               آموزش‌های تخصصی
             </h2>
-            <p className="text-xl text-gray-600 font-inter max-w-3xl mx-auto">
+            <p className="text-xl text-gray-600 dark:text-gray-300 font-inter max-w-3xl mx-auto">
               آموزش حرفه‌ای همراه با پشتیبانی، رفع اشکال و ارائه‌ی تمام نکات
               کاربردی مخصوص بازار کار
             </p>
@@ -430,61 +434,65 @@ export default function Home() {
           {/* Features Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             <motion.div
-              className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow border-t-4 border-amber-500"
+              className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow border-t-4 border-amber-500"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
               <div className="text-4xl mb-4">💅</div>
-              <h3 className="text-xl font-bold text-gray-800 mb-2">
+              <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">
                 آموزش مانیکور و پدیکور
               </h3>
-              <p className="text-gray-600">آموزش مانیکور و پدیکور حرفه‌ای</p>
+              <p className="text-gray-600 dark:text-gray-400">
+                آموزش مانیکور و پدیکور حرفه‌ای
+              </p>
             </motion.div>
 
             <motion.div
-              className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow border-t-4 border-orange-500"
+              className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow border-t-4 border-orange-500"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
             >
               <div className="text-4xl mb-4">💎</div>
-              <h3 className="text-xl font-bold text-gray-800 mb-2">
+              <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">
                 آموزش کاشت
               </h3>
-              <p className="text-gray-600">
+              <p className="text-gray-600 dark:text-gray-400">
                 ژل‌پولیش، لمینیت و استحکام‌سازی و نحوه‌ی ترمیم آن‌ها
               </p>
             </motion.div>
 
             <motion.div
-              className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow border-t-4 border-rose-500"
+              className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow border-t-4 border-rose-500"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
             >
               <div className="text-4xl mb-4">✨</div>
-              <h3 className="text-xl font-bold text-gray-800 mb-2">
+              <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">
                 اصلاح فرم ناخن
               </h3>
-              <p className="text-gray-600">اصلاح فرم و رفع ایراد ناخن</p>
+              <p className="text-gray-600 dark:text-gray-400">
+                اصلاح فرم و رفع ایراد ناخن
+              </p>
             </motion.div>
 
             <motion.div
-              className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow border-t-4 border-purple-500"
+              className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow border-t-4 border-purple-500"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.4 }}
             >
               <div className="text-4xl mb-4">🌟</div>
-              <h3 className="text-xl font-bold text-gray-800 mb-2">
+              <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">
                 پشتیبانی و رفع اشکال
               </h3>
-              <p className="text-gray-600">
+              <p className="text-gray-600 dark:text-gray-400">
                 همراه با ارائه‌ی تمام نکات کاربردی مخصوص بازار کار
               </p>
             </motion.div>
@@ -502,7 +510,7 @@ export default function Home() {
                 className="relative group cursor-pointer"
                 onClick={() => setSelectedImage(item.image)}
               >
-                <div className="relative aspect-4/3 rounded-2xl overflow-hidden bg-gray-200 shadow-lg hover:shadow-2xl transition-all duration-300">
+                <div className="relative aspect-4/3 rounded-2xl overflow-hidden bg-gray-200 dark:bg-gray-800 shadow-lg hover:shadow-2xl transition-all duration-300">
                   <Image
                     src={item.image}
                     alt={item.alt}
@@ -525,15 +533,15 @@ export default function Home() {
           </div>
 
           <motion.div
-            className="text-center bg-linear-to-r from-amber-100 to-orange-100 rounded-2xl p-8"
+            className="text-center bg-linear-to-r from-amber-100 to-orange-100 dark:from-amber-900/30 dark:to-orange-900/30 rounded-2xl p-8"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-2xl font-bold text-gray-800 mb-4">
+            <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">
               🌟 علاقه‌مند به یادگیری هنر طراحی ناخن هستید؟
             </h3>
-            <p className="text-gray-700 mb-6 text-lg">
+            <p className="text-gray-700 dark:text-gray-300 mb-6 text-lg">
               برای اطلاعات بیشتر درباره دوره‌های آموزشی با ما در ارتباط باشید
             </p>
             <motion.a
@@ -589,7 +597,7 @@ export default function Home() {
       {/* Services Section */}
       <section
         id="services"
-        className="py-20 px-4 sm:px-6 lg:px-8 bg-linear-to-br from-white to-rose-50"
+        className="py-20 px-4 sm:px-6 lg:px-8 bg-linear-to-br from-white to-rose-50 dark:from-gray-900 dark:to-rose-950/20"
       >
         <div className="max-w-7xl mx-auto">
           <motion.div
@@ -601,7 +609,7 @@ export default function Home() {
             <h2 className="text-5xl font-playfair font-bold mb-4 bg-linear-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">
               خدمات ارائه شده
             </h2>
-            <p className="text-xl text-gray-600 font-inter">
+            <p className="text-xl text-gray-600 dark:text-gray-300 font-inter">
               مراقبت حرفه‌ای از ناخن متناسب با سبک شما
             </p>
           </motion.div>
@@ -615,13 +623,13 @@ export default function Home() {
                 transition={{ delay: index * 0.1 }}
                 viewport={{ once: true }}
                 whileHover={{ y: -10 }}
-                className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-shadow border border-rose-100"
+                className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-shadow border border-rose-100 dark:border-gray-700"
               >
                 <div className="text-5xl mb-4">{service.icon}</div>
-                <h3 className="text-xl font-playfair font-bold mb-2 text-gray-800">
+                <h3 className="text-xl font-playfair font-bold mb-2 text-gray-800 dark:text-gray-100">
                   {service.name}
                 </h3>
-                <p className="text-gray-600 font-inter">
+                <p className="text-gray-600 dark:text-gray-400 font-inter">
                   {service.description}
                 </p>
               </motion.div>
@@ -663,51 +671,56 @@ export default function Home() {
 
               {/* Text Content */}
               <div className="space-y-6">
-                <p className="text-lg text-gray-700 font-inter leading-relaxed">
+                <p className="text-lg text-gray-700 dark:text-gray-300 font-inter leading-relaxed">
                   سلام، من{" "}
-                  <span className="font-bold text-rose-600">فیروزه</span>
+                  <span className="font-bold text-rose-600 dark:text-rose-400">
+                    فیروزه
+                  </span>
                   ‌ام. سال‌هاست توی دنیای ناخن کار می‌کنم و چیزی که همیشه برام
                   مهم بوده، اینه که هر کسی که پیشم میاد، هم نتیجه‌ی خوب بگیره هم
                   حال خوب.
                 </p>
-                <p className="text-lg text-gray-700 font-inter leading-relaxed">
+                <p className="text-lg text-gray-700 dark:text-gray-300 font-inter leading-relaxed">
                   راستش برای من کار فقط مانیکور و پدیکور و کاشت نیست… من دوست
                   دارم وقتی می‌شینی روی صندلی من، حس کنی یه جای امن و راحتی؛
                   جایی که می‌تونی حرف بزنی، بخندی، آروم بشی و یه انرژی قشنگ با
                   خودت ببری.
                 </p>
-                <p className="text-lg text-gray-700 font-inter leading-relaxed">
+                <p className="text-lg text-gray-700 dark:text-gray-300 font-inter leading-relaxed">
                   من باور دارم هر آدمی که وارد فضای من میشه، خاصه و باید
                   همون‌طور هم باهاش برخورد بشه.
                 </p>
-                <p className="text-lg text-gray-700 font-inter leading-relaxed bg-rose-50 p-4 rounded-xl border-r-4 border-rose-400">
+                <p className="text-lg text-gray-700 dark:text-gray-200 font-inter leading-relaxed bg-rose-50 dark:bg-rose-900/30 p-4 rounded-xl border-r-4 border-rose-400">
                   اگه اینجایی، بدون برای من فقط یک مشتری نیستی… یه آدم مهمی که
                   با دلِ خوش برات کار می‌کنم تا هم ناخنت قشنگ بشه، هم دلت. 💖
                 </p>
 
                 {/* Credentials */}
-                <div className="bg-rose-50 rounded-xl p-6 space-y-4 mt-8">
+                <div className="bg-rose-50 dark:bg-gray-800 rounded-xl p-6 space-y-4 mt-8">
                   <div className="flex items-start gap-3">
-                    <Award className="text-rose-600 mt-1 shrink-0" size={24} />
+                    <Award
+                      className="text-rose-600 dark:text-rose-400 mt-1 shrink-0"
+                      size={24}
+                    />
                     <div>
-                      <h3 className="font-bold text-gray-800 mb-1">
+                      <h3 className="font-bold text-gray-800 dark:text-gray-100 mb-1">
                         مدرک فنی حرفه‌ای
                       </h3>
-                      <p className="text-gray-600 text-sm">
+                      <p className="text-gray-600 dark:text-gray-400 text-sm">
                         دارای گواهینامه معتبر فنی و حرفه‌ای در زمینه ناخن
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <GraduationCap
-                      className="text-rose-600 mt-1 shrink-0"
+                      className="text-rose-600 dark:text-rose-400 mt-1 shrink-0"
                       size={24}
                     />
                     <div>
-                      <h3 className="font-bold text-gray-800 mb-1">
+                      <h3 className="font-bold text-gray-800 dark:text-gray-100 mb-1">
                         مهارت آموزش
                       </h3>
-                      <p className="text-gray-600 text-sm">
+                      <p className="text-gray-600 dark:text-gray-400 text-sm">
                         آموزش تخصصی هنر ناخن و تکنیک‌های پیشرفته
                       </p>
                     </div>
@@ -873,7 +886,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white py-8 px-4">
+      <footer className="bg-gray-900 dark:bg-black text-white py-8 px-4">
         <div className="max-w-7xl mx-auto text-center">
           <p className="font-playfair text-2xl mb-2">فیروزه صفاهانی</p>
           <p className="text-gray-400 font-inter mb-3">
