@@ -16,6 +16,7 @@ import {
 import Image from "next/image";
 import { useState } from "react";
 import { ThemeToggle } from "./components/ThemeToggle";
+import { SparkleEffect } from "./components/SparkleEffect";
 
 export default function Home() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -125,9 +126,12 @@ export default function Home() {
 
   return (
     <div
-      className="min-h-screen bg-linear-to-br from-rose-50 via-white to-pink-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 transition-colors duration-300"
+      className="min-h-screen bg-linear-to-br from-rose-50 via-white to-pink-50 dark:from-gray-900 dark:via-gray-950 dark:to-gray-900 transition-colors duration-300 relative"
       dir="rtl"
     >
+      {/* Floating Sparkle Effect */}
+      <SparkleEffect />
+
       {/* Navigation */}
       <motion.nav
         initial={{ y: -100 }}
