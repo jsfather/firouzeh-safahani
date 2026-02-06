@@ -17,7 +17,7 @@ export function ThemeToggle() {
   return (
     <motion.button
       onClick={toggleTheme}
-      className="relative p-2 rounded-full bg-rose-100 dark:bg-gray-800 text-rose-600 dark:text-yellow-400 hover:bg-rose-200 dark:hover:bg-gray-700 transition-colors"
+      className="relative p-2 rounded-full bg-rose-100 dark:bg-gray-800 text-rose-600 dark:text-rose-400 hover:bg-rose-200 dark:hover:bg-gray-700 transition-colors"
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
       aria-label={
